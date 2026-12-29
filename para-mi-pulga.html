@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para mi Pulga</title>
+<meta name="description" content="Un rincón guardado solo para ti, Nicki. Desde el 18 de enero de 2023.">
+<meta property="og:title" content="Para mi Pulga 🎀">
+<meta property="og:description" content="Un rincón guardado solo para ti, Nicki. Porque lo que vivimos merece ser recordado con gratitud y cariño.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe3ee;--ink:#6b2142;--soft:#9c4a6c;--gold:#d6336c;--rose:#f783ac;--line:#f783ac66;--paper:#fffafc;--pen:#6b2142}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px,var(--bg);color:var(--ink);font:300 16px/1.7 'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(3.4rem,13vw,7rem);color:var(--gold)}
+h2{font-size:clamp(2.1rem,7vw,3rem);margin-bottom:.6rem}
+h3{font-size:1.5rem;color:var(--gold)}
+section,header,footer{max-width:44rem;margin:auto;padding:4.5rem 1.4rem;text-align:center}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2rem}
+.soft{color:var(--soft)}
+.btn{display:inline-block;font:600 .95rem 'Plus Jakarta Sans',sans-serif;background:var(--gold);color:#fff;border:0;border-radius:99px;padding:.9rem 2rem;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px #d6336c33;transition:transform .2s,opacity .2s}
+.btn:hover{opacity:.92}
+.btn:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+#time{font-size:clamp(1.7rem,6vw,2.4rem)}
+iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:1.2rem}
+details{border-bottom:1px solid var(--line);text-align:left}
+summary{cursor:pointer;padding:1.1rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";color:var(--rose);font-size:1.5rem}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:1.3rem;color:var(--soft)}
+.paper{background:var(--paper);color:var(--pen);text-align:left;border-radius:4px;padding:clamp(1.6rem,6vw,3.5rem);box-shadow:0 20px 45px #d6336c33;font:400 1.3rem/1.65 'Cormorant Garamond',Georgia,serif}
+.paper p{margin-bottom:1.1rem}
+.moment{text-align:left;border-left:2px solid var(--line);padding:0 0 2rem 1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.8rem 0}
+.chip{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:.5rem 1rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin-bottom:1.5rem}
+footer{font-size:.85rem;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2{font-family:'Dancing Script',cursive}
+section:not(:has(.paper)):not(.envelope-sec){background:#fff9fbee;border:3px dashed var(--line);border-radius:32px;margin:2rem auto;width:calc(100% - 1.6rem)}
+
+/* BARRA DE PROGRESO DE LECTURA */
+#progress-bar{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));z-index:300;transition:width .08s linear}
+
+/* PANTALLA DE BIENVENIDA */
+#intro-gate{
+  position:fixed;inset:0;z-index:200;
+  background:radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px,var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;text-align:center;gap:1.4rem;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#intro-gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#intro-gate h2{font-size:clamp(2.6rem,9vw,4.2rem);color:var(--gold);margin:0}
+#intro-gate p{max-width:26rem;color:var(--soft);font-size:1.05rem}
+.gate-emoji{font-size:3rem;animation:floatBeat 2s ease-in-out infinite}
+@keyframes floatBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* SOBRE ANIMADO PARA LA CARTA */
+.envelope-box{
+  background:linear-gradient(145deg,#ffd1e3,#ffeaf2);
+  border:2px dashed var(--rose);
+  border-radius:20px;
+  padding:2.6rem 1.8rem;
+  cursor:pointer;
+  box-shadow:0 16px 36px #d6336c26;
+  transition:transform .25s ease,box-shadow .25s ease;
+  max-width:28rem;margin:0 auto;
+}
+.envelope-box:hover{transform:translateY(-3px);box-shadow:0 20px 40px #d6336c33}
+.envelope-seal{
+  width:3.8rem;height:3.8rem;border-radius:99px;
+  background:var(--gold);color:#fff;font-size:1.7rem;
+  display:grid;place-items:center;margin:0 auto 1rem;
+  box-shadow:0 6px 16px #d6336c44;
+  animation:floatBeat 2.2s ease-in-out infinite;
+}
+.letter-wrap{display:none;animation:fadeIn .5s ease}
+.letter-wrap.open{display:block}
+
+/* CUPONCITO / PROMESA GUARDADA */
+.coupon{
+  background:linear-gradient(135deg,#fff9fc,#ffeef5);
+  border:2.5px dashed var(--gold);
+  border-radius:22px;
+  padding:1.8rem 1.6rem;
+  max-width:30rem;margin:1.2rem auto 0;
+  box-shadow:0 12px 28px #d6336c1f;
+  position:relative;
+}
+.coupon-badge{
+  display:inline-block;
+  font:600 .72rem 'Plus Jakarta Sans',sans-serif;
+  text-transform:uppercase;letter-spacing:.18em;
+  background:var(--gold);color:#fff;
+  padding:.25rem .85rem;border-radius:99px;margin-bottom:.7rem;
+}
+.coupon p{font:400 1.25rem/1.55 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+
+/* TARJETITAS DE QUÍMICA / BAILE */
+.vibe-tags{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.4rem}
+.vibe-tag{background:#ffd6e7;color:var(--ink);padding:.4rem 1rem;border-radius:99px;font-size:.9rem;font-weight:600}
+
+/* RECUERDO AL AZAR */
+.memory-note{
+  margin:1.6rem auto 1.4rem;
+  max-width:30rem;min-height:5.5rem;
+  background:#fff;border:2px solid var(--line);border-radius:18px;
+  padding:1.4rem 1.6rem;box-shadow:0 10px 24px #d6336c1f;
+  font:italic 1.35rem/1.45 'Cormorant Garamond',Georgia,serif;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s ease,opacity .25s ease;
+}
+.memory-note.pop{transform:scale(1.03)}
+
+/* MINI TRIVIA */
+.trivia-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.3rem 1.2rem;margin-top:1.2rem;text-align:center}
+.trivia-q{font:600 1.25rem 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-bottom:.9rem}
+.trivia-opts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.t-btn{font:600 .9rem 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#fff9fb;border:1.5px solid var(--line);border-radius:99px;padding:.5rem 1.15rem;cursor:pointer;transition:all .2s ease}
+.t-btn:hover{border-color:var(--gold)}
+.t-btn.correct{background:var(--gold);border-color:var(--gold);color:#fff}
+.t-btn.wrong{background:#ffe3ee;border-color:var(--rose);color:var(--soft);opacity:.8}
+.trivia-msg{font-size:.92rem;color:var(--gold);margin-top:.8rem;min-height:1.2rem;font-weight:600}
+
+/* BOTÓN DISCRETO "SI ALGÚN DÍA ME EXTRAÑAS" */
+.miss-btn{background:none;border:1px dashed var(--rose);color:var(--soft);font:400 .88rem 'Plus Jakarta Sans',sans-serif;padding:.55rem 1.3rem;border-radius:99px;cursor:pointer;margin-bottom:1.2rem;transition:all .2s ease}
+.miss-btn:hover{color:var(--gold);border-color:var(--gold);background:#fff9fb}
+
+/* VENTANITA (MODAL) */
+.modal-overlay{position:fixed;inset:0;z-index:250;background:rgba(36,10,22,.72);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:1.4rem}
+.modal-overlay.open{display:flex;animation:fadeIn .25s ease}
+.modal-card{background:var(--paper);max-width:26rem;width:100%;border-radius:26px;padding:2.2rem 1.8rem;text-align:center;border:2px dashed var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative}
+.modal-card h3{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--gold);margin-bottom:.8rem}
+.modal-card p{font:400 1.2rem/1.6 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-bottom:1.4rem}
+
+/* COLLAGE MEJORADO */
+.collage{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.4rem;margin-top:2rem}
+figure{background:#fff;padding:.6rem .6rem .9rem;box-shadow:0 10px 24px #d6336c2e;transform:rotate(-2.5deg);position:relative;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
+figure:nth-child(even){transform:rotate(2.5deg)}
+figure:hover,figure:active{transform:rotate(0deg) scale(1.03);box-shadow:0 14px 30px #d6336c44;z-index:2}
+figure::before{content:"";position:absolute;top:-10px;left:30%;width:40%;height:20px;background:#f783ac77;border-radius:2px}
+figure div{aspect-ratio:4/5;background:#ffd6e7;display:grid;place-items:center;font-size:2.5rem;overflow:hidden;border-radius:4px}
+figure img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+figcaption{font:700 1.2rem 'Dancing Script',cursive;padding-top:.55rem;color:var(--ink)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(36,10,22,.88);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem;z-index:100}
+.lightbox.open{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lightbox img{max-width:94vw;max-height:76vh;width:auto;height:auto;border-radius:12px;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.5);object-fit:contain;background:#fff}
+.lightbox-cap{font:700 1.65rem 'Dancing Script',cursive;color:#fff;margin-top:1rem;text-align:center}
+.lightbox-close{position:fixed;top:1rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:99px;border:0;background:var(--gold);color:#fff;font-size:1.5rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
+.heart{position:fixed;bottom:-2rem;pointer-events:none;animation:up 7s linear forwards}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+.burst{position:fixed;top:50%;left:50%;pointer-events:none;z-index:260;font-size:1.4rem;animation:burstOut 1.1s ease-out forwards}
+@keyframes burstOut{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
+section:has(#album:empty){display:none}
+
+/* CARRUSEL DE VIDEOS */
+.carousel-wrap{position:relative;margin-top:1.8rem}
+.carousel-viewport{overflow:hidden;border-radius:22px;background:#1a0a11;box-shadow:0 12px 30px #d6336c33}
+.carousel-track{display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.carousel-slide{min-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.8rem}
+.carousel-slide video{width:100%;max-height:68vh;border-radius:16px;background:#000;object-fit:contain}
+.carousel-caption{font:700 1.35rem 'Dancing Script',cursive;color:#fff;margin-top:.6rem}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.2rem}
+.c-btn{background:var(--gold);color:#fff;border:0;border-radius:99px;width:2.7rem;height:2.7rem;font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 14px #d6336c40}
+.c-btn:hover{opacity:.9}
+.dots{display:flex;gap:.5rem;align-items:center}
+.dot{width:.65rem;height:.65rem;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:all .25s}
+.dot.active{width:1.6rem;background:var(--gold)}
+</style>
+</head>
+<body class="locked">
+
+<!-- BARRA DE PROGRESO -->
+<div id="progress-bar"></div>
+
+<!-- PANTALLA DE BIENVENIDA -->
+<div id="intro-gate" role="dialog" aria-modal="true" aria-label="Bienvenida">
+  <span class="gate-emoji">🎀</span>
+  <h2>¿Estás lista para ver<br>nuestros recuerdos?</h2>
+  <p>Preparé este rinconcito solo para ti, pulga. Tómate tu tiempo y súbele un poquito al volumen.</p>
+  <button class="btn" id="enter-btn" type="button">Sí, estoy lista 💗</button>
+</div>
+
+<header>
+  <p class="soft">Desde el 18 de enero de 2023</p>
+  <h1>Para mi Pulga 🎀</h1>
+  <p class="serif" style="font-size:1.4rem;font-style:italic">Un rincón guardado solo para ti, Nicki. Porque lo que vivimos merece ser recordado con gratitud y cariño.</p>
+  <a class="btn" href="#quimica" id="abrir">Ver nuestros recuerdos 💗</a>
+  <div style="margin-top:2.5rem">
+    <p class="soft">Desde que nos conocimos han pasado</p>
+    <p class="serif" id="time"></p>
+    <p class="soft" id="detail"></p>
+  </div>
+</header>
+
+<!-- APARTADO: QUÍMICA BAILANDO -->
+<section id="quimica">
+  <h2>Nuestra química 💃🔥</h2>
+  <p class="serif" style="font-size:1.35rem;font-style:italic;margin-bottom:.8rem">
+    “Nunca se nos va a perder la química bailando dancehall, reggaetón y todo lo que vivimos juntos.”
+  </p>
+  <p class="soft">
+    Porque hay cosas que simplemente salen solas y no se olvidan: la conexión, las risas, los pasos improvisados y esa energía única cuando sonaba la música. Eso siempre va a quedar en nosotros.
+  </p>
+  <div class="vibe-tags">
+    <span class="vibe-tag">Dancehall 🎶</span>
+    <span class="vibe-tag">Reggaetón 🔥</span>
+    <span class="vibe-tag">Risas sin parar ✨</span>
+    <span class="vibe-tag">Nuestra conexión 💗</span>
+  </div>
+</section>
+
+<section id="musica">
+  <h2>Nuestra canción</h2>
+  <p class="soft">Sonará de fondo mientras recorres cada recuerdo y cada palabra que te escribí.</p>
+  <iframe title="Nuestra canción" src="https://open.spotify.com/embed/track/2plbrEY59IikOBgBGLjaoe?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</section>
+
+<section>
+  <h2>Lo que más valoro de ti</h2>
+  <details open><summary><h3>En las buenas y en las malas</h3></summary><p>Porque nunca me soltaste. Cuando me equivocaba o las cosas se ponían difíciles, siempre estuviste ahí ayudándome a levantarme y a ver cómo seguir.</p></details>
+  <details><summary><h3>Me enseñaste a ver el mundo</h3></summary><p>Gracias a ti aprendí muchísimas cosas buenas y empecé a mirar la vida de una forma diferente, más bonita y más consciente.</p></details>
+  <details><summary><h3>Nuestro hogar</h3></summary><p>Fuiste la primera persona con la que compartí un techo y tantos años de vida real. Cada rincón y cada rutina juntos se quedaron guardados en mí.</p></details>
+  <details><summary><h3>Mi calma y mi desvelo</h3></summary><p>Porque siempre fuiste esa persona por la que velaba, la que quería cuidar y proteger en todo momento sin importar qué pasara.</p></details>
+  <details><summary><h3>Ganas de recorrer el mundo</h3></summary><p>Con nadie más soñé tanto con viajar para todos lados, conocer lugares nuevos y coleccionar recuerdos de la mano.</p></details>
+  <details><summary><h3>Mi guía en el sentir</h3></summary><p>Aun con mis errores, fuiste mi paso a seguir con mis sentimientos; me ayudaste a entenderme y a querer mejor.</p></details>
+</section>
+
+<!-- SOBRE ANIMADO PARA LA CARTA -->
+<section class="envelope-sec">
+  <div class="envelope-box" id="open-letter" role="button" tabindex="0" aria-label="Abrir carta">
+    <div class="envelope-seal">💗</div>
+    <h2 style="margin-bottom:.3rem">Una carta para ti</h2>
+    <p class="soft">Toca el sobre para abrirla, pulga.</p>
+  </div>
+
+  <div class="letter-wrap" id="letter-wrap">
+    <div class="paper">
+      <p>Nicki,</p>
+      <p>Hice este espacio porque no quería que todo lo que fuimos se perdiera en el ruido de los días. Más allá de cómo estén las cosas hoy, quería que tuvieras un recordatorio real y sincero de lo que significaste, y sigues significando, en mi vida desde aquel 18 de enero de 2023.</p>
+      <p>Gracias por haber estado para mí en las buenas y en las malas. Gracias por tu paciencia con los errores que cometí, por no darme la espalda cuando más perdido estaba y por enseñarme tantas cosas buenas que hoy siguen siendo parte de mí. Gracias a ti vi el mundo distinto; fuiste la primera persona con la que compartí una vida, un hogar, tantos años y tantos sueños.</p>
+      <p>Fuiste siempre la persona por la que velaba, la que me daba calma y con la que quería viajar para todos lados y conocer cada rincón del mundo. Hoy solo te digo gracias de verdad: por ser mi compañera, por ayudarme a crecer y por haber sido mi paso a seguir con mis sentimientos.</p>
+      <p style="margin:2rem 0 0"><em>Siempre con cariño,</em><br><strong style="font-size:2rem">Jeff</strong></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Nuestros momentos</h2>
+  <p class="soft" style="margin-bottom:2rem">Lugares y fechas que se quedaron tatuados en la memoria.</p>
+  <div class="moment"><p class="soft">18 de enero de 2023</p><h3>Donde todo empezó</h3><p>El día en que nos conocimos. Desde ahí todo comenzó.</p></div>
+  <div class="moment"><p class="soft">Nuestro hogar</p><h3>Años compartiendo la vida</h3><p>La primera vez que construimos un espacio propio, con risas, aprendizajes y todo lo que vivimos bajo el mismo techo.</p></div>
+</section>
+
+<!-- UN RECUERDO AL AZAR -->
+<section id="recuerdo-azar">
+  <h2>Un recuerdo al azar 💌</h2>
+  <p class="soft">Toca el botón y saca un papelito de nuestra historia.</p>
+  <div class="memory-note" id="memory-box">Presiona el botón para descubrir un recuerdo...</div>
+  <button class="btn" id="memory-btn" type="button">Sacar otro recuerdo 🎀</button>
+</section>
+
+<!-- MINI TRIVIA DE NOSOTROS -->
+<section id="mini-trivia">
+  <h2>Mini trivia de nosotros ✨</h2>
+  <p class="soft">A ver si te acuerdas de estos tres detallitos.</p>
+
+  <div class="trivia-item" data-ok="Unas gomitas">
+    <p class="trivia-q">1. ¿Qué comimos la primera vez?</p>
+    <div class="trivia-opts">
+      <button class="t-btn" type="button">Un helado</button>
+      <button class="t-btn" type="button">Unas gomitas</button>
+      <button class="t-btn" type="button">Una pizza</button>
+    </div>
+    <p class="trivia-msg"></p>
+  </div>
+
+  <div class="trivia-item" data-ok="Tú (Nicki)">
+    <p class="trivia-q">2. ¿Quién se quedó dormido primero?</p>
+    <div class="trivia-opts">
+      <button class="t-btn" type="button">Tú (Nicki)</button>
+      <button class="t-btn" type="button">Yo (Jeff)</button>
+    </div>
+    <p class="trivia-msg"></p>
+  </div>
+
+  <div class="trivia-item" data-ok="Yo (Jeff)">
+    <p class="trivia-q">3. ¿Quién dio el primer beso?</p>
+    <div class="trivia-opts">
+      <button class="t-btn" type="button">Tú (Nicki)</button>
+      <button class="t-btn" type="button">Yo (Jeff)</button>
+    </div>
+    <p class="trivia-msg"></p>
+  </div>
+</section>
+
+<section>
+  <h2>El día que te conocí</h2>
+  <p>Esa noche yo iba con unos amigos. Como te dije, fue un poco extraño, pero contigo tuve mucha más química. Nunca pensé que iba a estar contigo, y terminamos haciendo una historia de 4 años, una de las mejores de mi vida.</p>
+  <div class="collage" data-fotos="conoci..jpeg" data-pies="Así iba ese día"></div>
+</section>
+
+<section>
+  <h2>La primera vez que amanecí</h2>
+  <div class="collage" data-fotos="1amaneci.png.jpeg" data-pies="Nuestro primer amanecer"></div>
+</section>
+
+<section>
+  <h2>Nuestro primer viaje ✈️</h2>
+  <p>Fue el día de mi cumpleaños. No salió como esperaba, pero fue fenomenal porque era nuestro primer viaje. Tengo pocas fotos porque las otras se perdieron, pero el recuerdo no.</p>
+  <div class="collage" data-fotos="primerviaje.jpeg" data-pies="Nuestro primer viaje"></div>
+</section>
+
+<section>
+  <h2>El segundo viaje 🧳</h2>
+  <div class="collage" data-fotos="2viaje.png.jpeg" data-pies="Tú y yo"></div>
+</section>
+
+<section>
+  <h2>Nuestras cositas 🎀</h2>
+  <div class="collage" data-fotos="cine.png.jpeg,corte.png.jpeg,skincare.jpeg,dibujo.jpeg,velitas.jpeg,lluvia.jpeg" data-pies="Día de cine|El primer corte que te hice|El día del skincare|El día que dibujamos|Nuestras velitas|Bajo la lluvia"></div>
+</section>
+
+<section>
+  <h2>Comiendo juntos 🍓</h2>
+  <div class="collage" data-fotos="dinerotuo.png.jpeg,nosvimos.jpeg,fresitas.png.jpeg" data-pies="Qué rico contigo|Otra vez tú y yo|Mi compañía favorita"></div>
+</section>
+
+<section>
+  <h2>La primera foto con tu gata 🐱</h2>
+  <div class="collage" data-fotos="2amaneci.png.jpeg" data-pies="Los tres"></div>
+</section>
+
+<section>
+  <h2>Más de nosotros 📸</h2>
+  <div class="collage" id="album"></div>
+</section>
+
+<!-- CARRUSEL DE VIDEOS (PUESTOS DIRECTAMENTE EN HTML) -->
+<section id="nosotros-video">
+  <h2>Nosotros en video 🎬</h2>
+  <p class="soft">Desliza o usa las flechitas para ver cada recuerdo mientras sigue nuestra canción.</p>
+
+  <div class="carousel-wrap">
+    <div class="carousel-viewport" id="video-viewport">
+      <div class="carousel-track" id="video-track">
+
+        <!-- VIDEO 1 -->
+        <div class="carousel-slide">
+          <video controls playsinline muted preload="metadata" src="img/video1.mp4"></video>
+          <p class="carousel-caption">Momento 1</p>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="carousel-slide">
+          <video controls playsinline muted preload="metadata" src="img/video2.mp4"></video>
+          <p class="carousel-caption">Momento 2</p>
+        </div>
+
+        <!-- VIDEO 3 -->
+        <div class="carousel-slide">
+          <video controls playsinline muted preload="metadata" src="img/video3.mp4"></video>
+          <p class="carousel-caption">Momento 3</p>
+        </div>
+
+        <!-- VIDEO 4 -->
+        <div class="carousel-slide">
+          <video controls playsinline muted preload="metadata" src="img/video4.mp4"></video>
+          <p class="carousel-caption">Momento 4</p>
+        </div>
+
+        <!-- VIDEO 5 -->
+        <div class="carousel-slide">
+          <video controls playsinline muted preload="metadata" src="img/video5.mp4"></video>
+          <p class="carousel-caption">Momento 5</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="c-btn" id="prev-vid" type="button" aria-label="Video anterior">‹</button>
+      <div class="dots" id="video-dots"></div>
+      <button class="c-btn" id="next-vid" type="button" aria-label="Siguiente video">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- CUPONCITO / PROMESA GUARDADA -->
+<section>
+  <h2>Una promesa guardada 🎟️</h2>
+  <div class="coupon">
+    <span class="coupon-badge">Sin fecha de vencimiento</span>
+    <p>
+      Válido por un abrazo largo, una buena charla o un viaje pendiente cuando tú lo decidas.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Quiero volver a tener citas contigo</h2>
+  <p class="soft">No hay prisa ni presión. Solo que si algún día quieres que volvamos a coincidir, elige o escribe los planes que te gustaría hacer y mándame un mensaje.</p>
+  <div class="chips">
+    <button class="chip" aria-pressed="false">Salir por un café o postre</button>
+    <button class="chip" aria-pressed="false">Una cena tranquila para hablar</button>
+    <button class="chip" aria-pressed="false">Salir a bailar dancehall o reggaetón</button>
+    <button class="chip" aria-pressed="false">Un paseo en moto sin rumbo</button>
+    <button class="chip" aria-pressed="false">Noche de películas</button>
+    <button class="chip" aria-pressed="false">Un viaje pendiente</button>
+  </div>
+  <textarea id="own" rows="2" aria-label="Escribe tu propia cita" placeholder="O escribe tu propia cita"></textarea>
+  <a class="btn" id="wa" target="_blank" rel="noopener">Escribirle a Jeff por WhatsApp</a>
+</section>
+
+<footer>
+  <div>
+    <button class="miss-btn" id="miss-btn" type="button">Si algún día me extrañas...</button>
+  </div>
+  Hecho con cariño solo para Nicki. Jeff
+</footer>
+
+<!-- VENTANITA OCULTA: SI ALGÚN DÍA ME EXTRAÑAS -->
+<div class="modal-overlay" id="miss-modal" role="dialog" aria-modal="true" aria-label="Mensaje para ti">
+  <div class="modal-card">
+    <h3>Si algún día me extrañas...</h3>
+    <p>
+      Solo quiero que recuerdes que siempre vas a tener un lugar muy bonito en mi memoria.
+      Si algún día tienes ganas de hablar, de reírte un rato o simplemente de saber cómo estoy,
+      no lo pienses tanto y escríbeme. Sin presión, con todo el cariño que siempre te he tenido.
+      <br><br>— Jeff 💗
+    </p>
+    <button class="btn" id="miss-close" type="button">Guardar este abrazo</button>
+  </div>
+</div>
+
+<!-- VISOR EN GRANDE PARA FOTOS (LIGHTBOX) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar foto">×</button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox-cap" id="lightbox-cap"></p>
+</div>
+
+<audio id="song" src="cancion.mp3" loop preload="auto"></audio>
+<button class="btn" id="son" hidden style="position:fixed;right:1rem;bottom:1rem;z-index:9;padding:.6rem 1.1rem"></button>
+
+<script>
+// ===== BARRA DE PROGRESO =====
+const pBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  pBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+}, { passive: true });
+
+// ===== PANTALLA DE BIENVENIDA + EXPLOSIÓN DE CORAZONES + MÚSICA =====
+const song = document.getElementById('song'), son = document.getElementById('son');
+const gate = document.getElementById('intro-gate');
+const estado = () => { son.textContent = song.paused ? '▶ Música' : '❚❚ Pausa'; };
+song.onplay = () => { son.hidden = false; document.querySelector('#musica iframe').hidden = true; estado(); };
+song.onpause = estado;
+
+function burstHearts() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const emojis = ['💗', '🎀', '✨', '🌸', '💕'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'burst';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+    const dist = 90 + Math.random() * 140;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    document.body.append(el);
+    setTimeout(() => el.remove(), 1150);
+  }
+}
+
+document.getElementById('enter-btn').addEventListener('click', () => {
+  burstHearts();
+  gate.classList.add('hidden');
+  document.body.classList.remove('locked');
+  song.play().catch(() => {});
+});
+son.onclick = e => { e.stopPropagation(); song.paused ? song.play() : song.pause(); };
+
+// ===== SOBRE ANIMADO PARA LA CARTA =====
+const openLetter = document.getElementById('open-letter');
+const letterWrap = document.getElementById('letter-wrap');
+function revealLetter() {
+  openLetter.style.display = 'none';
+  letterWrap.classList.add('open');
+}
+openLetter.addEventListener('click', revealLetter);
+openLetter.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); revealLetter(); } });
+
+// ===== UN RECUERDO AL AZAR =====
+const recuerdos = [
+  '¿Te acuerdas cuando nos vimos por primera vez en el Cubo de Ditaires?',
+  '¿Te acuerdas cuando jugábamos al burrito?',
+  '¿Te acuerdas cuando cantábamos en la ducha?',
+  '¿Te acuerdas cuando nos reíamos sin parar antes de dormir?',
+  'Me acuerdo de todo de ti.'
+];
+let memIndex = 0;
+const memoryBox = document.getElementById('memory-box');
+document.getElementById('memory-btn').addEventListener('click', () => {
+  memoryBox.textContent = recuerdos[memIndex];
+  memoryBox.classList.remove('pop');
+  void memoryBox.offsetWidth;
+  memoryBox.classList.add('pop');
+  memIndex = (memIndex + 1) % recuerdos.length;
+});
+
+// ===== MINI TRIVIA =====
+document.querySelectorAll('.trivia-item').forEach(item => {
+  const ok = item.dataset.ok;
+  const msg = item.querySelector('.trivia-msg');
+  const btns = item.querySelectorAll('.t-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('correct', 'wrong'));
+      if (btn.textContent === ok) {
+        btn.classList.add('correct');
+        msg.textContent = '¡Exacto! Qué buena memoria tienes, pulga 💗';
+      } else {
+        btn.classList.add('wrong');
+        msg.textContent = 'Casi, pero no... ¡intenta otra vez! 😉';
+      }
+    });
+  });
+});
+
+// ===== VENTANITA "SI ALGÚN DÍA ME EXTRAÑAS" =====
+const missModal = document.getElementById('miss-modal');
+document.getElementById('miss-btn').onclick = () => missModal.classList.add('open');
+document.getElementById('miss-close').onclick = () => missModal.classList.remove('open');
+missModal.addEventListener('click', e => { if (e.target === missModal) missModal.classList.remove('open'); });
+
+// ===== VISOR DE FOTO EN GRANDE (LIGHTBOX) =====
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCap = document.getElementById('lightbox-cap');
+function abrirFoto(src, caption) {
+  lightboxImg.src = src;
+  lightboxImg.alt = caption || 'Foto de nosotros';
+  lightboxCap.textContent = caption || '';
+  lightbox.classList.add('open');
+}
+function cerrarFoto() { lightbox.classList.remove('open'); }
+document.getElementById('lightbox-close').onclick = cerrarFoto;
+lightbox.addEventListener('click', e => { if (e.target === lightbox) cerrarFoto(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { cerrarFoto(); missModal.classList.remove('open'); }
+});
+
+// Fotos en la carpeta "img"
+function foto(caja, nombre, texto, opcional) {
+  const f = document.createElement('figure'), box = document.createElement('div'), i = new Image();
+  i.alt = texto || 'Foto de nosotros';
+  i.onerror = () => opcional ? f.remove() : box.replaceChildren('💗');
+  const src = 'img/' + nombre + (String(nombre).includes('.') ? '' : '.jpg');
+  i.src = src;
+  box.append(i);
+  f.append(box);
+  if (texto) { const c = document.createElement('figcaption'); c.textContent = texto; f.append(c); }
+  f.addEventListener('click', () => { if (i.complete && i.naturalWidth > 0) abrirFoto(src, texto); });
+  caja.append(f);
+}
+document.querySelectorAll('[data-fotos]').forEach(d => {
+  const pies = d.dataset.pies.split('|');
+  d.dataset.fotos.split(',').forEach((n, k) => foto(d, n, pies[k]));
+});
+for (let n = 1; n <= 30; n++) foto(document.getElementById('album'), n, '', true);
+
+// ===== CONTROL DEL CARRUSEL DE VIDEOS =====
+const track = document.getElementById('video-track');
+const dotsWrap = document.getElementById('video-dots');
+const videosList = [...track.querySelectorAll('video')];
+const dotsList = [];
+let currentSlide = 0;
+
+videosList.forEach((v, i) => {
+  v.addEventListener('ended', () => goToSlide(currentSlide + 1));
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', `Ver video ${i + 1}`);
+  dot.onclick = () => goToSlide(i);
+  dotsWrap.append(dot);
+  dotsList.push(dot);
+});
+
+function goToSlide(index) {
+  currentSlide = (index + videosList.length) % videosList.length;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  dotsList.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  videosList.forEach((v, i) => {
+    if (i === currentSlide) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  });
+}
+
+document.getElementById('prev-vid').onclick = () => goToSlide(currentSlide - 1);
+document.getElementById('next-vid').onclick = () => goToSlide(currentSlide + 1);
+
+let startX = 0;
+const viewport = document.getElementById('video-viewport');
+viewport.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+viewport.addEventListener('touchend', e => {
+  const diff = e.changedTouches[0].clientX - startX;
+  if (Math.abs(diff) > 45) goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+}, { passive: true });
+
+const vidObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      videosList[currentSlide]?.play().catch(() => {});
+    } else {
+      videosList[currentSlide]?.pause();
+    }
+  });
+}, { threshold: 0.4 });
+vidObserver.observe(viewport);
+
+// Corazones flotando
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+  const s = document.createElement('span'); s.className = 'heart'; s.textContent = ['💗','🌸','🎀'][Math.random()*3|0];
+  s.style.left = Math.random()*95 + 'vw'; document.body.append(s); setTimeout(() => s.remove(), 7000);
+}, 900);
+
+// Contador
+const start = new Date(2023, 0, 18), $ = id => document.getElementById(id);
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+function tick(){
+  const now = new Date();
+  let months = (now.getFullYear()-2023)*12 + now.getMonth() - (now.getDate() < 18 ? 1 : 0);
+  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2023, months, 18)) / 864e5);
+  $('time').textContent = `${plural(Math.floor(months/12),'año','años')}, ${plural(months%12,'mes','meses')} y ${plural(days,'día','días')}`;
+  const s = Math.floor((now - start)/1000), p = n => String(n).padStart(2,'0');
+  $('detail').textContent = `${Math.floor(s/86400)} días, ${p(Math.floor(s/3600)%24)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`;
+}
+tick(); setInterval(tick, 1000);
+
+// WhatsApp
+const chips = [...document.querySelectorAll('.chip')];
+function link(){
+  const plans = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent);
+  if ($('own').value.trim()) plans.push($('own').value.trim());
+  let msg = 'Hola Jeff, vi la página que me hiciste.';
+  if (plans.length) msg += '\n\nMe gustaría:\n' + plans.map(x => '• ' + x).join('\n');
+  $('wa').href = 'https://wa.me/573002872963?text=' + encodeURIComponent(msg);
+}
+chips.forEach(c => c.onclick = () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); link(); });
+$('own').oninput = link;
+link();
+</script>
+</body>
+</html>
