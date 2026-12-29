@@ -27,7 +27,7 @@ header{min-height:100svh;display:flex;flex-direction:column;justify-content:cent
 .btn:active{transform:scale(.96)}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 #time{font-size:clamp(1.7rem,6vw,2.4rem)}
-iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:1.2rem}
+iframe{width:100%;height:100%;border:0;border-radius:14px}
 details{border-bottom:1px solid var(--line);text-align:left}
 summary{cursor:pointer;padding:1.1rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
 summary::after{content:"+";color:var(--rose);font-size:1.5rem}
@@ -221,10 +221,13 @@ section:has(#album:empty){display:none}
   </div>
 </section>
 
+<!-- REPRODUCTOR DE YOUTUBE -->
 <section id="musica">
   <h2>Nuestra canción</h2>
   <p class="soft">Sonará de fondo mientras recorres cada recuerdo y cada palabra que te escribí.</p>
-  <iframe title="Nuestra canción" src="https://open.spotify.com/embed/track/2plbrEY59IikOBgBGLjaoe?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <div style="width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-top:1.2rem;background:#000">
+    <div id="yt-player"></div>
+  </div>
 </section>
 
 <section>
@@ -451,9 +454,9 @@ section:has(#album:empty){display:none}
   <p class="lightbox-cap" id="lightbox-cap"></p>
 </div>
 
-<audio id="song" src="cancion.mp3" loop preload="auto"></audio>
-<button class="btn" id="son" hidden style="position:fixed;right:1rem;bottom:1rem;z-index:9;padding:.6rem 1.1rem"></button>
+<button class="btn" id="son" hidden style="position:fixed;right:1rem;bottom:1rem;z-index:9;padding:.6rem 1.1rem">▶ Música</button>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 // ===== BARRA DE PROGRESO =====
 const pBar = document.getElementById('progress-bar');
@@ -463,12 +466,37 @@ window.addEventListener('scroll', () => {
   pBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
 }, { passive: true });
 
-// ===== PANTALLA DE BIENVENIDA + EXPLOSIÓN DE CORAZONES + MÚSICA =====
-const song = document.getElementById('song'), son = document.getElementById('son');
+// ===== YOUTUBE + PANTALLA DE BIENVENIDA + EXPLOSIÓN DE CORAZONES =====
+const son = document.getElementById('son');
 const gate = document.getElementById('intro-gate');
-const estado = () => { son.textContent = song.paused ? '▶ Música' : '❚❚ Pausa'; };
-song.onplay = () => { son.hidden = false; document.querySelector('#musica iframe').hidden = true; estado(); };
-song.onpause = estado;
+let ytPlayer, ytReady = false, wantPlay = false;
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('yt-player', {
+    videoId: 'kPa7bsKwL-c', // <-- Cambia este ID si usas otro video de YouTube
+    playerVars: {
+      autoplay: 0,
+      controls: 1,
+      loop: 1,
+      playlist: 'kPa7bsKwL-c', // <-- Repite el mismo ID para que haga loop
+      playsinline: 1
+    },
+    events: {
+      onReady: () => {
+        ytReady = true;
+        if (wantPlay) ytPlayer.playVideo();
+      },
+      onStateChange: (e) => {
+        if (e.data === YT.PlayerState.PLAYING) {
+          son.hidden = false;
+          son.textContent = '❚❚ Pausa';
+        } else if (e.data === YT.PlayerState.PAUSED) {
+          son.textContent = '▶ Música';
+        }
+      }
+    }
+  });
+}
 
 function burstHearts() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -490,9 +518,21 @@ document.getElementById('enter-btn').addEventListener('click', () => {
   burstHearts();
   gate.classList.add('hidden');
   document.body.classList.remove('locked');
-  song.play().catch(() => {});
+  wantPlay = true;
+  if (ytReady && ytPlayer) {
+    ytPlayer.playVideo();
+  }
 });
-son.onclick = e => { e.stopPropagation(); song.paused ? song.play() : song.pause(); };
+
+son.onclick = e => {
+  e.stopPropagation();
+  if (!ytReady || !ytPlayer) return;
+  if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+    ytPlayer.pauseVideo();
+  } else {
+    ytPlayer.playVideo();
+  }
+};
 
 // ===== SOBRE ANIMADO PARA LA CARTA =====
 const openLetter = document.getElementById('open-letter');
